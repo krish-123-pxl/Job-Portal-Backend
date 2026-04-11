@@ -1,11 +1,23 @@
+import { IsEmail, IsEnum, IsString, MinLength } from "class-validator";
+
 export class RegisterDto {
-  name: string;
-  email: string;
-  password: string;
-  role: string;
+    @IsString()
+    name: string;
+
+    @IsEmail()
+    email: string;
+
+    @MinLength(6)
+    password: string;
+
+    @IsEnum(['candidate', 'employer'])
+    role: string;
 }
 
 export class LoginDto {
-  email: string;
-  password: string;
+    @IsEmail()
+    email: string;
+
+    @MinLength(6)
+    password: string;
 }
