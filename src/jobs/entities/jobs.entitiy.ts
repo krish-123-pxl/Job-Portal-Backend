@@ -42,12 +42,11 @@ export class Job {
     skills: string[];
 
     @ManyToOne(() => Company, { eager: true })
-    comapany: string;
+    company: Company;
 
     @Column()
     companyId: string;
 
     @CreateDateColumn()
     createdAt: Date;
-
 }

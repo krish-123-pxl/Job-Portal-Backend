@@ -9,10 +9,13 @@ import { Job } from './jobs/entities/jobs.entitiy';
 import { Company } from './companies/entities/company.entity';
 import { Application } from './applications/entities/application.entity';
 import { SavedJob } from './saved-jobs/entities/saved-jobs.entity';
+import { CompaniesModule } from './companies/companies.module';
+import { JobsModule } from './jobs/jobs.module';
 
 @Module({
   imports: [
     AuthModule,
+    CompaniesModule,
     ConfigModule.forRoot({ isGlobal: true, }),
     TypeOrmModule.forRoot({
       type: 'postgres',
@@ -20,7 +23,8 @@ import { SavedJob } from './saved-jobs/entities/saved-jobs.entity';
       entities: [User, Job, Company, Application, SavedJob],
       synchronize: true,
       ssl: { rejectUnauthorized: false }
-    })
+    }),
+    JobsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

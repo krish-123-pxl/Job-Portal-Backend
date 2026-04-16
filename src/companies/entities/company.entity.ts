@@ -1,10 +1,10 @@
-// src/companies/entities/company.entity.ts
 import { User } from 'src/users/entities/user.entity';
 import { Entity, PrimaryGeneratedColumn, Column, 
-         ManyToOne, OneToMany, CreateDateColumn } from 'typeorm';
-// import { User } from '../../users/entities/user.entity';
+         ManyToOne, OneToMany, CreateDateColumn, 
+         Unique} from 'typeorm';
 
 @Entity('companies')
+@Unique(['name'])
 export class Company {
   @PrimaryGeneratedColumn('uuid')
   id: string;
